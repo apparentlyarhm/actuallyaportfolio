@@ -3,7 +3,13 @@ import { Metadata, Viewport } from "next";
 
 import { Providers } from "./providers";
 
-import { bitter, jbMono, nunito } from "@/config/fonts";
+import {
+  bitter,
+  ibmPlexMono,
+  jbMono,
+  notoSerifGeorgian,
+  nunito,
+} from "@/config/fonts";
 import { SITE_DATA } from "@/config/data/socials";
 
 export const metadata: Metadata = {
@@ -35,7 +41,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "white" },
-    { media: "(prefers-color-scheme: dark)", color: "black" },
+    // { media: "(prefers-color-scheme: dark)", color: "black" 
   ],
 };
 
@@ -52,6 +58,8 @@ export default function RootLayout({
             ${nunito.variable}
             ${bitter.variable}
             ${jbMono.variable}
+            ${ibmPlexMono.variable}
+            ${notoSerifGeorgian.variable}
           `
         }
       >

@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif-georgian);
+  letter-spacing: 0.3px;
 }
 
 h1 {
   font-family: var(--font-mono);
+  font-weight: 900;
 }
 
 h2, h3, h4 {

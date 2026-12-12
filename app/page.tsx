@@ -127,41 +127,65 @@ export default function Home() {
         <br />
 
         <div className="flex flex-col gap-3 rounded-4xl">
-          <h1 className="font-extrabold tracking-wide text-2xl sm:text-4xl">// selected projects</h1>
-          <div className="flex flex-col gap-7 text-justify">
+          <h1 className="font-extrabold tracking-wide text-2xl sm:text-4xl mb-3">// selected projects</h1>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 text-left">
             {projects.map((item) => {
               const colors = getStatusColors(item.s);
 
               return (
-                <div key={item.t} className="flex flex-col">
+                <div key={item.t} className="group relative min-w-0">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 translate-x-2 translate-y-2 rounded-2xl border border-gray-300 bg-gray-200 transition-all duration-300 ease-out sm:translate-x-0 sm:translate-y-0 sm:opacity-0 sm:group-hover:translate-x-2 sm:group-hover:translate-y-2 sm:group-hover:opacity-100"
+                  />
+                  <article className="relative z-10 flex min-h-full min-w-0 flex-col rounded-2xl border border-gray-300 bg-white p-4 transition-transform duration-300 ease-out sm:group-hover:-translate-x-0.5 sm:group-hover:-translate-y-0.5 sm:p-5">
+                    <div className="mb-3 flex items-start justify-between gap-3">
+                      <a
+                        href={item.l || undefined}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id="po-trigger"
+                        className="group/link inline-flex min-w-0 items-start gap-1 text-lg font-semibold leading-snug text-gray-900 hover:text-rose-600 sm:text-xl"
+                      >
+                        <span>{item.t}</span>
+                        <ArrowUpRight
+                          size={18}
+                          className="mt-0.5 shrink-0 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                        />
+                      </a>
 
-                  <a href={item.l ? item.l : ""} id="po-trigger" className="inline-flex w-full min-w-0 items-center gap-1 text-xl font-semibold cursor-pointer hover:text-rose-600">
-                    <span className="truncate">{item.t}</span>
-                    <ArrowUpRight size={20} className="flex-shrink-0" />
-                  </a>
-
-                  <ProjectDescription des={item.des} />
-
-                  <div className="flex flex-row gap-1 mt-2">
-
-                    <div className="flex border-1 border-gray-300 rounded-xl flex-row gap-2 py-1 px-2">
-                      {item.i.map((img) => (
-                        <img key={img} height={20} width={20} src={img} />
-                      ))}
+                      <p
+                        className={clsx(
+                          "shrink-0 inline-flex items-center justify-center leading-none text-[10px] px-2 py-1.5 border rounded-full font-medium",
+                          colors.bg,
+                          colors.text,
+                          colors.border,
+                          jbMono.className
+                        )}
+                      >
+                        {item.s.toUpperCase()}
+                      </p>
                     </div>
-                    <p
-                      className={clsx(
-                        "inline-flex items-center justify-center leading-none text-xs px-3 py-1 border rounded-3xl font-medium",
-                        colors.bg,
-                        colors.text,
-                        colors.border,
-                        jbMono.className
-                      )}
-                    >
-                      {item.s.toUpperCase()}
-                    </p>
 
-                  </div>
+                    <ProjectDescription des={item.des} />
+
+                    {item.i.length > 0 && (
+                      <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                        <div className="flex min-h-8 items-center rounded-xl border border-gray-200 bg-gray-50 px-2 py-1">
+                          {item.i.map((img) => (
+                            <img
+                              key={img}
+                              height={20}
+                              width={20}
+                              src={img}
+                              alt=""
+                              className="mr-2 last:mr-0"
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </article>
                 </div>
               )
             }
@@ -224,21 +248,22 @@ export default function Home() {
 
 const ProjectDescription = ({ des }: { des: string[] }) => {
   const [expanded, setExpanded] = useState(false);
-  const hasMore = des.length > 1;
-  const displayedLines = expanded ? des : des.slice(0, 1);
+  const [summary, ...details] = des;
+  const hasMore = details.length > 0;
 
   return (
-    <div className="relative">
-      <div
-        className={clsx(
-          "text-gray-600 text-sm transition-all duration-300",
-          !expanded && "max-h-[3rem] overflow-hidden"
-        )}
-      >
-        {displayedLines.map((line, idx) => (
-          <p key={idx}>{line}</p>
-        ))}
-      </div>
+    <div className="flex flex-col">
+      {summary && (
+        <p className="text-sm leading-6 text-gray-700">{summary}</p>
+      )}
+
+      {expanded && details.length > 0 && (
+        <div className="mt-2 space-y-2 text-sm leading-6 text-gray-600">
+          {details.map((line, idx) => (
+            <p key={idx}>{line}</p>
+          ))}
+        </div>
+      )}
 
       {hasMore && (
         <button

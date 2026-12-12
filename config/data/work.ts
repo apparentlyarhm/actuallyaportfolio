@@ -14,7 +14,7 @@ export const career: careerItem[] = [
         orgName: "Center for Developemnt of Advanced Computing (C-DAC)",
         href: "https://cdac.in/index.aspx?id=home",
         title: "Project Engineer - e-governance Division",
-        body: "Beurau of Indian Standards (BIS)",
+        body: "Worked on the modernization of the CRS platform for BIS, into a microservices architecture.",
     },
     {
         startTime: "July 2024",
